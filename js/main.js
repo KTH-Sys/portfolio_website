@@ -180,33 +180,31 @@
   /* ---------- Work: column preview + toggle ---------- */
   const works = document.getElementById("works");
   const rows = [...document.querySelectorAll(".wkrow")];
+  const pShot = document.getElementById("worksPreviewShot");
   const pImg = document.getElementById("worksPreviewImg");
-  const pPh = document.getElementById("worksPreviewPh");
-  const pDesc = document.getElementById("worksPreviewDesc");
-  const pTags = document.getElementById("worksPreviewTags");
-  const pLink = document.getElementById("worksPreview");
+  const pMeta = document.getElementById("worksPreviewMeta");
 
   function selectRow(li) {
-    rows.forEach((r) => r.classList.remove("active"));
-    li.classList.add("active");
-    if (pPh) pPh.textContent = li.dataset.name || "";
-    if (pDesc) pDesc.textContent = li.dataset.desc || "";
-    if (pTags) pTags.textContent = li.dataset.tags || "";
-    if (pLink && li.dataset.href) pLink.href = li.dataset.href;
-    if (pImg) {
-      pImg.style.display = "none";
-      pImg.onload = () => { pImg.style.display = "block"; };
-      pImg.onerror = () => { pImg.style.display = "none"; };
-      if (li.dataset.img) pImg.src = li.dataset.img;
-    }
+    rows.forEach((r) => r.classList.toggle("active", r === li));
+    if (!pShot || !pImg || !pMeta) return;
+    pShot.href = li.querySelector(".wkrow__head").href;
+    pImg.src = li.dataset.img;
+    pImg.alt = li.querySelector(".wkrow__name").textContent + " screenshot";
+    pMeta.replaceChildren(...[...li.querySelectorAll(".wkrow__desc, .wkrow__tags, .wkrow__links")].map((n) => n.cloneNode(true)));
   }
-  rows.forEach((li) => li.addEventListener("mouseenter", () => { if (!works || works.dataset.view === "column") selectRow(li); }));
+  rows.forEach((li) => {
+    const pick = () => { if (works && works.dataset.view === "column" && !li.classList.contains("active")) selectRow(li); };
+    li.addEventListener("mouseenter", pick);
+    li.addEventListener("focusin", pick);
+  });
   if (rows[0]) selectRow(rows[0]);
 
   document.querySelectorAll(".work__toggle button").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".work__toggle button").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+      document.querySelectorAll(".work__toggle button").forEach((b) => {
+        b.classList.toggle("active", b === btn);
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
       if (works) works.dataset.view = btn.dataset.view;
     });
   });
@@ -236,9 +234,11 @@
   if (burger && mobileMenu) {
     const toggle = (open) => {
       burger.classList.toggle("open", open); mobileMenu.classList.toggle("open", open);
+      burger.setAttribute("aria-expanded", String(open));
       document.body.style.overflow = open ? "hidden" : "";
     };
     burger.addEventListener("click", () => toggle(!mobileMenu.classList.contains("open")));
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape" && mobileMenu.classList.contains("open")) { toggle(false); burger.focus(); } });
     mobileMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => toggle(false)));
   }
 

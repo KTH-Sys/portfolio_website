@@ -9,6 +9,13 @@
   <meta property="og:title" content="Kyaw Thi (Eric) Ha — Software Engineer" />
   <meta property="og:description" content="Building reliable systems & thoughtful AI products. CS + Math @ UC Davis." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kth-sys.github.io/portfolio_website/" />
+  <meta property="og:image" content="https://kth-sys.github.io/portfolio_website/images/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#f4f4f2" />
+  <link rel="canonical" href="https://kth-sys.github.io/portfolio_website/" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -44,7 +51,7 @@
       <a href="#focus" data-cursor><i>+</i>Focus</a>
     </nav>
     <a href="#contact" class="nav__contact" data-cursor>Contact <span>&#8599;</span></a>
-    <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+    <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
   </header>
 
   <div class="mobile-menu" id="mobileMenu">
@@ -108,67 +115,152 @@
       <h2 class="cursive-title cursive-title--right" data-reveal>Selected Works</h2>
 
       <div class="work__toggle" data-reveal>
-        <button class="active" data-view="column" data-cursor>[ Column ]</button>
-        <button data-view="list" data-cursor>[ List ]</button>
+        <button class="active" data-view="column" aria-pressed="true" data-cursor>[ Column ]</button>
+        <button data-view="list" aria-pressed="false" data-cursor>[ List ]</button>
       </div>
 
       <div class="works" id="works" data-view="column">
         <ul class="works__list">
-          <li class="wkrow active" data-img="images/sportsmom.png" data-name="SportsMom"
-              data-href="https://devpost.com/software/sportsmom-ai"
-              data-desc="Document, Plan, Compete — a training & competition companion for elite solo athletes."
-              data-tags="Hackathon · Full-Stack · Team of 4">
-            <a href="https://devpost.com/software/sportsmom-ai" target="_blank" rel="noopener" data-cursor="view">
-              <span class="wkrow__num">001</span><span class="wkrow__name">SportsMom</span>
+          <li class="wkrow active" data-img="images/ucd-live.webp">
+            <a class="wkrow__head" href="https://github.com/KTH-Sys/ucd-map" target="_blank" rel="noopener" data-cursor="view">
+              <span class="wkrow__num">001</span><span class="wkrow__name">UC Davis Live</span>
+              <span class="wkrow__yr">DEC 2026</span>
+            </a>
+            <div class="wkrow__detail">
+              <a class="wkrow__shot" href="https://github.com/KTH-Sys/ucd-map" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="images/ucd-live.webp" width="1200" height="740" alt="" loading="lazy" />
+              </a>
+              <p class="wkrow__desc">An explorable 3D campus in the browser: fly, walk, bike or drive past 983 buildings mapped from GIS and LiDAR data, under live Davis weather and real sunlight.</p>
+              <p class="wkrow__tags">Three.js · WebGL · Python · GIS</p>
+              <div class="wkrow__links">
+                <a href="https://uc-davis-live.onrender.com/" target="_blank" rel="noopener" aria-label="UC Davis Live: Live demo" data-cursor>Live demo &#8599;</a>
+                <a href="https://github.com/KTH-Sys/ucd-map" target="_blank" rel="noopener" aria-label="UC Davis Live: Code" data-cursor>Code &#8599;</a>
+              </div>
+            </div>
+          </li>
+          <li class="wkrow" data-img="images/fraud-detection.webp">
+            <a class="wkrow__head" href="https://github.com/Break-Through-Tech/Banking-1B-online-payment-fraud-detection-using-high-dimensional-transaction-data" target="_blank" rel="noopener" data-cursor="view">
+              <span class="wkrow__num">002</span><span class="wkrow__name">Payment Fraud Detection</span>
+              <span class="wkrow__yr">BTT · FALL '26</span>
+            </a>
+            <div class="wkrow__detail">
+              <a class="wkrow__shot" href="https://github.com/Break-Through-Tech/Banking-1B-online-payment-fraud-detection-using-high-dimensional-transaction-data" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="images/fraud-detection.webp" width="1400" height="875" alt="" loading="lazy" />
+              </a>
+              <p class="wkrow__desc">Ranks online card payments by fraud risk, for a Break Through Tech challenge with Mastercard. Trained on 590K transactions, the final model caught 65% of holdout fraud at a 3.8% false-positive rate.</p>
+              <p class="wkrow__tags">Python · LightGBM · SHAP · Streamlit · Team of 7</p>
+              <div class="wkrow__links">
+                <a href="https://banking1b.streamlit.app/" target="_blank" rel="noopener" aria-label="Payment Fraud Detection: Live demo" data-cursor>Live demo &#8599;</a>
+                <a href="https://github.com/Break-Through-Tech/Banking-1B-online-payment-fraud-detection-using-high-dimensional-transaction-data" target="_blank" rel="noopener" aria-label="Payment Fraud Detection: Code" data-cursor>Code &#8599;</a>
+              </div>
+            </div>
+          </li>
+          <li class="wkrow" data-img="images/lectura.webp">
+            <a class="wkrow__head" href="https://github.com/KTH-Sys/Lectura" target="_blank" rel="noopener" data-cursor="view">
+              <span class="wkrow__num">003</span><span class="wkrow__name">Lectura</span>
+              <span class="wkrow__yr">DEC 2026</span>
+            </a>
+            <div class="wkrow__detail">
+              <a class="wkrow__shot" href="https://github.com/KTH-Sys/Lectura" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="images/lectura.webp" width="1258" height="786" alt="" loading="lazy" />
+              </a>
+              <p class="wkrow__desc">Turns a prompt or lecture notes into a narrated, animated explainer video. Each scene is written as Manim code, timed to the voiceover, and repaired automatically when a render fails.</p>
+              <p class="wkrow__tags">Next.js · TypeScript · OpenAI · Manim</p>
+              <div class="wkrow__links">
+                <a href="https://www.youtube.com/watch?v=EVgYYYgtMMQ" target="_blank" rel="noopener" aria-label="Lectura: Watch demo" data-cursor>Watch demo &#8599;</a>
+                <a href="https://github.com/KTH-Sys/Lectura" target="_blank" rel="noopener" aria-label="Lectura: Code" data-cursor>Code &#8599;</a>
+              </div>
+            </div>
+          </li>
+          <li class="wkrow" data-img="images/minidavis.webp">
+            <a class="wkrow__head" href="https://github.com/KTH-Sys/MiniDavis" target="_blank" rel="noopener" data-cursor="view">
+              <span class="wkrow__num">004</span><span class="wkrow__name">MiniDavis</span>
+              <span class="wkrow__yr">NOV 2026</span>
+            </a>
+            <div class="wkrow__detail">
+              <a class="wkrow__shot" href="https://github.com/KTH-Sys/MiniDavis" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="images/minidavis.webp" width="1265" height="803" alt="" loading="lazy" />
+              </a>
+              <p class="wkrow__desc">A tiny pixel town where five AI residents gather, trade, talk and remember. The LLM proposes each action, and a Python engine decides what is legal.</p>
+              <p class="wkrow__tags">FastAPI · React · RAG · DistilBERT · Team of 6</p>
+              <div class="wkrow__links">
+                <a href="https://github.com/KTH-Sys/MiniDavis" target="_blank" rel="noopener" aria-label="MiniDavis: Code" data-cursor>Code &#8599;</a>
+              </div>
+            </div>
+          </li>
+          <li class="wkrow" data-img="images/sportsmom.webp">
+            <a class="wkrow__head" href="https://devpost.com/software/sportsmom-ai" target="_blank" rel="noopener" data-cursor="view">
+              <span class="wkrow__num">005</span><span class="wkrow__name">SportsMom</span>
               <span class="wkrow__yr">2026</span>
             </a>
+            <div class="wkrow__detail">
+              <a class="wkrow__shot" href="https://devpost.com/software/sportsmom-ai" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="images/sportsmom.webp" width="1400" height="858" alt="" loading="lazy" />
+              </a>
+              <p class="wkrow__desc">Document, Plan, Compete — a training &amp; competition companion for elite solo athletes.</p>
+              <p class="wkrow__tags">Hackathon · Full-Stack · Team of 4</p>
+              <div class="wkrow__links">
+                <a href="https://devpost.com/software/sportsmom-ai" target="_blank" rel="noopener" aria-label="SportsMom: Devpost" data-cursor>Devpost &#8599;</a>
+              </div>
+            </div>
           </li>
-          <li class="wkrow" data-img="images/skaler.png" data-name="Skaler"
-              data-href="https://devpost.com/software/skaler-make-volunteering-easy"
-              data-desc="Campus volunteering, made easy — an LLM scores every opportunity 0–100 with a one-line 'why this fits you'."
-              data-tags="Next.js · TypeScript · MongoDB · Gemini">
-            <a href="https://devpost.com/software/skaler-make-volunteering-easy" target="_blank" rel="noopener" data-cursor="view">
-              <span class="wkrow__num">002</span><span class="wkrow__name">Skaler</span>
+          <li class="wkrow" data-img="images/skaler.webp">
+            <a class="wkrow__head" href="https://devpost.com/software/skaler-make-volunteering-easy" target="_blank" rel="noopener" data-cursor="view">
+              <span class="wkrow__num">006</span><span class="wkrow__name">Skaler</span>
               <span class="wkrow__yr">HackDavis '26</span>
             </a>
+            <div class="wkrow__detail">
+              <a class="wkrow__shot" href="https://devpost.com/software/skaler-make-volunteering-easy" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="images/skaler.webp" width="1400" height="862" alt="" loading="lazy" />
+              </a>
+              <p class="wkrow__desc">Campus volunteering, made easy — an LLM scores every opportunity 0–100 with a one-line 'why this fits you'.</p>
+              <p class="wkrow__tags">Next.js · TypeScript · MongoDB · Gemini</p>
+              <div class="wkrow__links">
+                <a href="https://devpost.com/software/skaler-make-volunteering-easy" target="_blank" rel="noopener" aria-label="Skaler: Devpost" data-cursor>Devpost &#8599;</a>
+              </div>
+            </div>
           </li>
-          <li class="wkrow" data-img="images/barter.png" data-name="Barter"
-              data-href="https://github.com/KTH-Sys/SF_Hacks2026"
-              data-desc="A swipe-to-trade, AI-powered marketplace — async FastAPI + React 19, real-time WebSocket chat, Gemini value estimation, PyTorch image classification."
-              data-tags="FastAPI · React 19 · WebSockets · PyTorch">
-            <a href="https://github.com/KTH-Sys/SF_Hacks2026" target="_blank" rel="noopener" data-cursor="view">
-              <span class="wkrow__num">003</span><span class="wkrow__name">Barter</span>
+          <li class="wkrow" data-img="images/barter.webp">
+            <a class="wkrow__head" href="https://github.com/KTH-Sys/SF_Hacks2026" target="_blank" rel="noopener" data-cursor="view">
+              <span class="wkrow__num">007</span><span class="wkrow__name">Barter</span>
               <span class="wkrow__yr">SFHacks '26</span>
             </a>
+            <div class="wkrow__detail">
+              <a class="wkrow__shot" href="https://github.com/KTH-Sys/SF_Hacks2026" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="images/barter.webp" width="1400" height="876" alt="" loading="lazy" />
+              </a>
+              <p class="wkrow__desc">A swipe-to-trade, AI-powered marketplace — async FastAPI + React 19, real-time WebSocket chat, Gemini value estimation, PyTorch image classification.</p>
+              <p class="wkrow__tags">FastAPI · React 19 · WebSockets · PyTorch</p>
+              <div class="wkrow__links">
+                <a href="https://github.com/KTH-Sys/SF_Hacks2026" target="_blank" rel="noopener" aria-label="Barter: Code" data-cursor>Code &#8599;</a>
+              </div>
+            </div>
           </li>
-          <li class="wkrow" data-img="images/davis-prices.png" data-name="Davis Prices"
-              data-href="https://github.com/KTH-Sys/MLSN_Davis-House-Price-Prediction"
-              data-desc="An ML pipeline forecasting Davis, CA home prices — modular ETL over 2M+ rows, regressors benchmarked with RMSE, served via Streamlit."
-              data-tags="Python · scikit-learn · Pandas · Streamlit">
-            <a href="https://github.com/KTH-Sys/MLSN_Davis-House-Price-Prediction" target="_blank" rel="noopener" data-cursor="view">
-              <span class="wkrow__num">004</span><span class="wkrow__name">Davis House Price Prediction</span>
+          <li class="wkrow" data-img="images/davis-prices.webp">
+            <a class="wkrow__head" href="https://github.com/KTH-Sys/MLSN_Davis-House-Price-Prediction" target="_blank" rel="noopener" data-cursor="view">
+              <span class="wkrow__num">008</span><span class="wkrow__name">Davis House Price Prediction</span>
               <span class="wkrow__yr">MLSN · 2025</span>
             </a>
-          </li>
-          <li class="wkrow" data-img="images/pomibear.png" data-name="pomibear!"
-              data-href="https://devpost.com/software/productivity-monster"
-              data-desc="Productivity gone rogue — a Chrome extension that learns your browsing patterns, classifies sites with a Claude LLM, and nudges you with Fish.audio TTS."
-              data-tags="Chrome Ext. · Claude API · Fish.audio">
-            <a href="https://devpost.com/software/productivity-monster" target="_blank" rel="noopener" data-cursor="view">
-              <span class="wkrow__num">005</span><span class="wkrow__name">pomibear!</span>
-              <span class="wkrow__yr">CalHacks</span>
-            </a>
+            <div class="wkrow__detail">
+              <a class="wkrow__shot" href="https://github.com/KTH-Sys/MLSN_Davis-House-Price-Prediction" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="images/davis-prices.webp" width="1392" height="870" alt="" loading="lazy" />
+              </a>
+              <p class="wkrow__desc">An ML pipeline forecasting Davis, CA home prices — modular ETL over 2M+ rows, regressors benchmarked with RMSE, served via Streamlit.</p>
+              <p class="wkrow__tags">Python · scikit-learn · Pandas · Streamlit</p>
+              <div class="wkrow__links">
+                <a href="https://github.com/KTH-Sys/MLSN_Davis-House-Price-Prediction" target="_blank" rel="noopener" aria-label="Davis House Price Prediction: Code" data-cursor>Code &#8599;</a>
+              </div>
+            </div>
           </li>
         </ul>
 
-        <a class="works__preview" id="worksPreview" href="https://devpost.com/KTH-Sys" target="_blank" rel="noopener" data-cursor="view">
-          <img id="worksPreviewImg" alt="SportsMom screenshot" onerror="this.style.display='none'" />
-          <span class="works__preview-ph" id="worksPreviewPh">SportsMom</span>
-          <div class="works__preview-meta">
-            <p id="worksPreviewDesc">Document, Plan, Compete — a training &amp; competition companion for elite solo athletes.</p>
-            <span id="worksPreviewTags">Hackathon · Full-Stack · Team of 4</span>
-          </div>
-        </a>
+        <!-- filled from the active row by js/main.js -->
+        <div class="works__preview" id="worksPreview">
+          <a class="works__shot" id="worksPreviewShot" target="_blank" rel="noopener" data-cursor="view">
+            <img id="worksPreviewImg" alt="" />
+          </a>
+          <div class="works__preview-meta" id="worksPreviewMeta"></div>
+        </div>
       </div>
 
       <a class="work__all" href="https://github.com/KTH-Sys" target="_blank" rel="noopener" data-cursor>
